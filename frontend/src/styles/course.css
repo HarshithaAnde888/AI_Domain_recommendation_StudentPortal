@@ -1,0 +1,142 @@
+
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  width: 280px;
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+}
+
+/* Mobile hidden by default */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    height: 100%;
+    z-index: 1000;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    position: fixed;
+  }
+}
+
+/* Overlay for mobile */
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 999;
+}
+
+/* ================= MAIN ================= */
+
+.course-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+}
+
+/* Week */
+.week-title {
+  cursor: pointer;
+  padding: 10px;
+  background: #334155;
+  border-radius: 6px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Lessons */
+.lesson-item {
+  padding: 8px 15px;
+  margin-top: 5px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.lesson-item:hover {
+  background: #475569;
+}
+
+.lesson-item.active {
+  background: #3b82f6;
+}
+
+.lesson-item.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Progress */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 5px;
+  transition: width 0.4s ease;
+}
+/* ================= VIDEO RESPONSIVE ================= */
+
+.video-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 20px auto;
+  aspect-ratio: 16 / 9;
+  background: black;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.responsive-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 768px) {
+  .hamburger{
+    display:block;
+     font-size: 26px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  color: white;
+  }
+  .video-wrapper {
+    max-width: 100%;
+    border-radius: 8px;
+  }
+}

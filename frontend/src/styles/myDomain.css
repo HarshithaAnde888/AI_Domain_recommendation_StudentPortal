@@ -1,0 +1,181 @@
+/* ================= PAGE CONTAINER ================= */
+.my-domain-container {
+  padding: clamp(20px, 5vw, 60px);
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #e0f2fe, #eef2ff, #f3e8ff, #e0f2fe);
+  background-size: 300% 300%;
+  animation: gradientMove 10s ease infinite, fadeIn 0.8s ease-in-out;
+}
+
+/* Animated Background */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= TITLE ================= */
+.my-domain-title {
+  text-align: center;
+  font-size: clamp(24px, 3vw, 38px);
+  margin-bottom: clamp(25px, 4vw, 50px);
+  font-weight: 800;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: slideDown 0.6s ease;
+}
+
+/* ================= GRID ================= */
+/* ================= GRID ================= */
+.domain-grid {
+  display: grid;
+  gap: clamp(15px, 3vw, 30px);
+}
+
+/* Large Screens */
+@media (min-width: 1024px) {
+  .domain-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Medium Screens (Tablet) → 2 Cards */
+@media (max-width: 1023px) and (min-width: 600px) {
+  .domain-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small Screens (Mobile) → 1 Card */
+@media (max-width: 599px) {
+  .domain-grid {
+    grid-template-columns: 2fr;
+  }
+}
+
+/* ================= CARD ================= */
+.domain-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 30px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.7s ease forwards;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Soft Glow Effect */
+.domain-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  opacity: 0;
+  transition: 0.4s ease;
+  pointer-events: none;
+}
+
+.domain-card:hover::before {
+  opacity: 0.08;
+}
+
+.domain-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.25);
+}
+
+/* ================= DOMAIN NAME ================= */
+.domain-card h3 {
+  font-size: clamp(18px, 2vw, 22px);
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  z-index: 1;
+}
+
+/* ================= BUTTON ================= */
+.domain-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button Hover */
+.domain-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+}
+
+/* Button Click */
+.domain-btn:active {
+  transform: scale(0.95);
+}
+
+/* ================= EMPTY MESSAGE ================= */
+.empty-text {
+  text-align: center;
+  font-size: clamp(16px, 2vw, 20px);
+  color: #555;
+  animation: fadeIn 0.8s ease-in;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .domain-card {
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-domain-container {
+    padding: 20px;
+  }
+
+  .domain-btn {
+    width: 100%;
+  }
+  .domain-grid{
+    grid-template-columns: 2fr;
+  }
+}

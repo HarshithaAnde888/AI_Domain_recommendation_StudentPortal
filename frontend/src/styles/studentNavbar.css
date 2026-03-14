@@ -1,0 +1,201 @@
+/* ===== NAVBAR CONTAINER ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+.snavbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;   /* proper spacing */
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fff;
+  width: 100%;
+ 
+}
+/* Remove default browser spacing */
+
+/* ===== TITLE ===== */
+.snavbar-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 2px;
+  margin-left:0px ;
+  transition: margin-left 0.3s ease;
+}
+
+/* ===== NAV LINKS ===== */
+.snav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.snav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* Underline hover effect */
+.snav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #fff;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s ease;
+}
+
+.snav-links a:hover::after {
+  width: 100%;
+}
+
+/* ===== PROFILE ICON ===== */
+.sprofile{
+  position: relative;
+  display: flex;
+  align-items: center;
+  
+}
+
+/* Profile Icon */
+.sprofile-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.4);
+  transition: all 0.3s ease;
+  
+}
+
+.sprofile-icon:hover {
+  transform: scale(1.08);
+  border-color: white;
+}
+
+/* ================= DROPDOWN ================= */
+.sprofile-dropdown {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  min-width: 180px;
+  padding: 12px 0;
+  color: black;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+
+  
+  overflow: hidden;
+}
+
+/* Smooth fade animation */
+.sprofile-dropdown {
+  animation: dropdownFade 0.25s ease;
+  transform-origin: top right;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* Dropdown Items */
+.sprofile-dropdown p {
+  padding: 10px 18px;
+  margin: 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.sprofile-dropdown p:hover {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  color: white;
+  padding-left: 22px;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.snav-links button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.snav-links button:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .snavbar {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .snavbar-title {
+    margin-left: 10px;
+     padding-left: 0;
+  }
+}
+/* ================= STUDENT MOBILE LAYOUT ================= */
+/* ================= STUDENT MOBILE LAYOUT ================= */
+@media (max-width: 768px) {
+  
+ 
+
+  .student-nav {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 5px;   /* 👈 increase top & bottom padding */
+    min-height: 100px;    /* 👈 controls overall height */
+  }
+
+  .student-nav .snavbar-title {
+    font-size: 22px;     /* slightly smaller */
+     
+  }
+
+  .student-nav .snav-links {
+    gap: 14px;   
+    margin-bottom: 8px;         /* reduce space between items */
+  }
+
+  .student-nav .snav-links a,
+  .student-nav .snav-links button {
+    font-size: 15px;     /* smaller text */
+  }
+
+  .student-nav .sprofile-icon {
+    width: 33px;         /* smaller profile icon */
+    height: 33px;
+  }
+
+}

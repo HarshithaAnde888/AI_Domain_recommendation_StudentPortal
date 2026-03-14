@@ -1,0 +1,247 @@
+/* ================= NAVBAR ================= */
+.navbar {
+  width: 100%;
+  height: 70px;
+  padding: 0 40px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  animation: fadeDown 0.5s ease;
+}
+
+/* ===== BRAND ===== */
+.navbar h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+ 
+  transition: transform 0.3s ease;
+}
+
+.navbar h2:hover {
+  transform: scale(1.05);
+}
+/* ===== Fix Heading Position When Sidebar Hamburger Exists ===== */
+
+.navbar-title {
+  transition: margin-left 0.3s ease;
+}
+
+/* When screen is small */
+@media (max-width: 768px) {
+  .navbar-title {
+    margin-left: 50px;  /* space for hamburger */
+  }
+}
+/* ================= NAV LINKS ================= */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-links a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 4px;
+  transition: all 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+/* Underline Animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ================= PROFILE ================= */
+.profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Profile Icon */
+.profile-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.4);
+  transition: all 0.3s ease;
+}
+
+.profile-icon:hover {
+  transform: scale(1.08);
+  border-color: white;
+}
+
+/* ================= DROPDOWN ================= */
+.profile-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  min-width: 180px;
+  padding: 12px 0;
+  color: black;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+
+  animation: fadeUp 0.3s ease;
+  overflow: hidden;
+}
+
+/* Smooth fade animation */
+.profile-dropdown {
+  animation: dropdownFade 0.25s ease;
+  transform-origin: top right;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* Dropdown Items */
+.profile-dropdown p {
+  padding: 10px 18px;
+  margin: 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.profile-dropdown p:hover {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  color: white;
+  padding-left: 22px;
+}
+
+/* ================= LOGOUT BUTTON ================= */
+.nav-links button {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-links button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+  }
+
+  .profile-dropdown {
+    right: -10px;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 15px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+}
+@media (max-width: 768px) {
+  
+ 
+
+  .student-nav {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 5px;   /* 👈 increase top & bottom padding */
+    min-height: 100px;    /* 👈 controls overall height */
+  }
+
+  .student-nav .navbar-title {
+    font-size: 22px;     /* slightly smaller */
+     margin-bottom: 15px;
+  }
+
+  .student-nav .nav-links {
+    gap: 14px;   
+    margin-bottom: 8px;         /* reduce space between items */
+  }
+
+  .student-nav .nav-links a,
+  .student-nav .nav-links button {
+    font-size: 15px;     /* smaller text */
+  }
+
+  .student-nav .profile-icon {
+    width: 33px;         /* smaller profile icon */
+    height: 33px;
+  }
+
+}

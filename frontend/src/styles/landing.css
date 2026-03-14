@@ -1,0 +1,251 @@
+/* ================= Landing Page Wrapper ================= */
+.landing-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.nav-buttons button {
+  margin-left: 15px;
+}
+
+/* Buttons */
+.login-btn,
+.signup-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.login-btn {
+  background: transparent;
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+}
+
+.signup-btn {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.login-btn:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.signup-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ================= Hero Section ================= */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 60px;
+  min-height: 90vh;
+  gap: 40px;
+}
+
+.hero-left {
+  max-width: 600px;
+  animation: fadeInLeft 1.2s ease;
+}
+
+.hero-left h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.hero-left p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.hero-buttons button {
+  margin-right: 15px;
+}
+
+.primary-btn {
+  padding: 12px 25px;
+  background: #38bdf8;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.secondary-btn {
+  padding: 12px 25px;
+  border: 1px solid #38bdf8;
+  background: transparent;
+  color: #38bdf8;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.primary-btn:hover {
+  transform: scale(1.1);
+}
+
+.secondary-btn:hover {
+  background: #77acc2;
+  color: #0f172a;
+}
+
+/* Floating Cards */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px 30px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+/* ================= Domains ================= */
+/* .domains {
+  padding: 70px 60px;
+  text-align: center;
+}
+
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.domain-card {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.domain-card:hover {
+  transform: translateY(-10px);
+  background: #7bd2f8;
+  color: #0f172a;
+} */
+
+/* ================= Roles ================= */
+.roles {
+  padding: 80px 60px;
+  text-align: center;
+}
+
+.role-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.role-card {
+  width: 300px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.role-card:hover {
+  transform: scale(1.05);
+}
+
+/* ================= Footer ================= */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #0f172a;
+}
+
+/* ================= Animations ================= */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-left {
+    max-width: 100%;
+  }
+
+  .hero-right {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 60px 20px;
+  }
+
+  .hero-left h1 {
+    font-size: 28px;
+  }
+
+  .hero-left p {
+    font-size: 16px;
+  }
+
+  .domains,
+  .roles {
+    padding: 60px 20px;
+  }
+
+  .role-card {
+    width: 100%;
+  }
+}

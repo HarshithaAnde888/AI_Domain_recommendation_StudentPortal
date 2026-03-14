@@ -1,0 +1,264 @@
+/* ================= DOMAIN PAGE ================= */
+.domain-page {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  min-height: 100vh;
+  padding: 50px 60px;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+.domain-page h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: center;
+  background: linear-gradient(90deg, #3b82f6, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= DOMAIN GRID ================= */
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* ================= DOMAIN CARD ================= */
+.domain-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  min-height: 200px;
+  overflow: hidden;
+}
+
+/* FIXED: Overlay will NOT block clicks */
+.domain-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  opacity: 0;
+  transition: 0.4s ease;
+  z-index: 0;
+  pointer-events: none; /* 🔥 IMPORTANT FIX */
+}
+
+.domain-card:hover::before {
+  opacity: 0.08;
+}
+
+.domain-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 45px rgba(59, 130, 246, 0.2);
+}
+
+.domain-card h3,
+.domain-card .demand-level {
+  position: relative;
+  z-index: 1;
+}
+
+.domain-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #1e293b;
+}
+
+.domain-card .demand-level {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #3b82f6;
+}
+
+/* ================= DOMAIN DETAILS PAGE ================= */
+.domain-details-page {
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  min-height: 100vh;
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.domain-details-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 950px;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.domain-name {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #111827;
+}
+
+.domain-desc {
+  font-size: 1.05rem;
+  color: #374151;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* ================= DEMAND LEVEL BADGES ================= */
+.demand-level {
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  display: inline-block;
+}
+
+.demand-level.high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.demand-level.medium {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.demand-level.low {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+/* ================= SKILLS ================= */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.skill-badge {
+  background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+  color: #0369a1;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: 0.3s ease;
+}
+
+.skill-badge:hover {
+  transform: scale(1.08);
+}
+
+/* ================= PROJECTS ================= */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.project-card {
+  background: #f3f4f6;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-weight: 500;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.project-card:hover {
+  background: #e0e7ff;
+  transform: translateX(5px);
+}
+
+/* ================= BUTTON ================= */
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.register-btn {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+}
+
+.register-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5);
+}
+
+.register-btn:active {
+  transform: scale(0.96);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .domain-page,
+  .domain-details-page {
+    padding: 40px 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .domain-page h2 {
+    font-size: 1.8rem;
+  }
+
+  .domain-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+
+  .domain-card {
+    padding: 20px;
+    min-height: 170px;
+  }
+
+  .domain-details-card {
+    padding: 25px;
+  }
+
+  .domain-name {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .domain-page,
+  .domain-details-page {
+    padding: 30px 15px;
+  }
+
+  .domain-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .domain-card {
+    width: 100%;
+  }
+
+  .register-btn {
+    width: 100%;
+  }
+}
